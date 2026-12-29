@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<configuration>
+
+    <!-- Вывод в консоль -->
+    <appender name="CONSOLE" class="ch.qos.logback.core.ConsoleAppender">
+        <encoder>
+            <pattern>%d{HH:mm:ss.SSS} [%thread] %-5level %logger{36} - %msg%n</pattern>
+            <charset>UTF-8</charset>
+        </encoder>
+    </appender>
+
+    <!-- Только INFO -->
+    <appender name="SIFT_INFO" class="ch.qos.logback.classic.sift.SiftingAppender">
+        <discriminator>
+            <key>task</key>
+            <defaultValue>general</defaultValue>
+        </discriminator>
+        <sift>
+            <appender name="FILE_INFO_${task}" class="ch.qos.logback.core.FileAppender">
+                <file>logs/${task}/info.log</file>
+                <filter class="ch.qos.logback.classic.filter.LevelFilter">
+                    <level>INFO</level>
+                    <onMatch>ACCEPT</onMatch>
+                    <onMismatch>DENY</onMismatch>
+                </filter>
+                <encoder>
+                    <pattern>%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n</pattern>
+                    <charset>UTF-8</charset>
+                </encoder>
+            </appender>
+        </sift>
+    </appender>
+
+    <!-- Только WARN -->
+    <appender name="SIFT_WARN" class="ch.qos.logback.classic.sift.SiftingAppender">
+        <discriminator>
+            <key>task</key>
+            <defaultValue>general</defaultValue>
+        </discriminator>
+        <sift>
+            <appender name="FILE_WARN_${task}" class="ch.qos.logback.core.FileAppender">
+                <file>logs/${task}/warn.log</file>
+                <filter class="ch.qos.logback.classic.filter.LevelFilter">
+                    <level>WARN</level>
+                    <onMatch>ACCEPT</onMatch>
+                    <onMismatch>DENY</onMismatch>
+                </filter>
+                <encoder>
+                    <pattern>%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n</pattern>
+                    <charset>UTF-8</charset>
+                </encoder>
+            </appender>
+        </sift>
+    </appender>
+
+    <!-- Только ERROR -->
+    <appender name="SIFT_ERROR" class="ch.qos.logback.classic.sift.SiftingAppender">
+        <discriminator>
+            <key>task</key>
+            <defaultValue>general</defaultValue>
+        </discriminator>
+        <sift>
+            <appender name="FILE_ERROR_${task}" class="ch.qos.logback.core.FileAppender">
+                <file>logs/${task}/error.log</file>
+                <filter class="ch.qos.logback.classic.filter.LevelFilter">
+                    <level>ERROR</level>
+                    <onMatch>ACCEPT</onMatch>
+                    <onMismatch>DENY</onMismatch>
+                </filter>
+                <encoder>
+                    <pattern>%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n</pattern>
+                    <charset>UTF-8</charset>
+                </encoder>
+            </appender>
+        </sift>
+    </appender>
+
+    <root level="INFO">
+        <appender-ref ref="CONSOLE"/>
+        <appender-ref ref="SIFT_INFO"/>
+        <appender-ref ref="SIFT_WARN"/>
+        <appender-ref ref="SIFT_ERROR"/>
+    </root>
+
+</configuration>
